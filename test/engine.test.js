@@ -109,3 +109,12 @@ test('turning shows the cheek the photo never had', () => {
   assert.ok(cheekPixels(-0.42) > 2000);
   assert.ok(cheekPixels(0) < 600);
 });
+
+test('he keeps his whole face, however big the triangles are', () => {
+  const engine = createEngine(PHOTO.width, PHOTO.height);
+  const lowest = [40, 30, 21, 3].map((size) => {
+    engine.render(buildCat(skin, size), { relief: 0, x: 225, y: 150 });
+    return Math.floor(engine.nearest.findLastIndex((v) => v > 0) / PHOTO.width);
+  });
+  for (const row of lowest) assert.ok(Math.abs(row - lowest[3]) <= 3, `chins end at rows ${lowest}`);
+});

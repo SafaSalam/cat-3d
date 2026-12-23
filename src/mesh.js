@@ -83,16 +83,19 @@ export function prepareSkin(photo) {
 
 // `size` is how big each square of the sheet is before it is cut into two triangles.
 export function buildCat(skin, size = 2.5) {
-  const across = Math.floor((PHOTO.width - 1) / size) + 1;
-  const down = Math.floor((PHOTO.height - 1) / size) + 1;
+  // One extra row and column if needed, so big triangles still reach the edge of the photo.
+  const across = Math.ceil((PHOTO.width - 1) / size) + 1;
+  const down = Math.ceil((PHOTO.height - 1) / size) + 1;
+  const column = (i) => Math.min(PHOTO.width - 1, i * size);
+  const line = (j) => Math.min(PHOTO.height - 1, j * size);
   const cheek = cheekMesh(PHOTO.height, size / 2.5);
   const first = cheek.alpha.length;
   // The cheek comes first, so the soft edge of the photo blends over it.
   const { positions, uvs, alpha, triangles } = cheek;
   for (let j = 0; j < down; j++) {
     for (let i = 0; i < across; i++) {
-      const x = i * size;
-      const y = j * size;
+      const x = column(i);
+      const y = line(j);
       const eye = EYES.some((e) => ((x - e.x) / e.w) ** 2 + ((y - e.y) / e.h) ** 2 < 1.1);
       positions.push(x, y, depth(x, y) + (eye || size > 5 ? 0 : skin.detail(x, y)));
       uvs.push(x, y);
@@ -105,8 +108,8 @@ export function buildCat(skin, size = 2.5) {
       const b = a + 1;
       const c = a + across;
       const d = c + 1;
-      const x = i * size;
-      const y = j * size;
+      const x = column(i);
+      const y = line(j);
       if (![[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]].some(([u, v]) => mask(x + u * size, y + v * size) > 0)) continue;
       if ((i + j) % 2) triangles.push(a, b, c, b, d, c);
       else triangles.push(a, b, d, a, d, c);
