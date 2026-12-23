@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This cat is one flat photo</title>
+  <meta name="description" content="One flat photo of a cat, turned into a 3D cat that watches your finger. Take him apart to see how 3D works.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 13 8 2l6 11z' fill='black' stroke='%23ffb35c' stroke-width='2' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="full">
+  <canvas id="stage" tabindex="0" role="img" aria-label="A 3D cat's face that turns to look where you point. Use the arrow keys to move his gaze."></canvas>
+  <header>
+    <h1>This cat is one flat photo</h1>
+    <p id="hint">Move around. He's watching.</p>
+  </header>
+  <div class="controls">
+    <p id="about" role="status">Loading the cat…</p>
+    <label class="slider" for="detail" id="detail-row" hidden><input id="detail" type="range" min="0" max="100" value="45"><span id="amount"></span></label>
+    <fieldset class="steps">
+      <legend class="hidden">Take him apart</legend>
+      <label><input type="radio" name="step" value="photo">Photo</label>
+      <label><input type="radio" name="step" value="triangles">Triangles</label>
+      <label><input type="radio" name="step" value="shape">Shape</label>
+      <label><input type="radio" name="step" value="cat" checked>Cat</label>
+    </fieldset>
+    <p class="small"><a href="https://github.com/SafaSalam/cat-3d">See the code</a></p>
+  </div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
