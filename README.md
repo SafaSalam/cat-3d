@@ -1,5 +1,8 @@
 # This cat is one flat photo
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-2EA44F)](https://safasalam.github.io/cat-3d/)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
 One flat photo of a cat, turned into a 3D cat that watches your finger. The 3D engine is written from scratch in plain JavaScript, with no 3D library and no graphics card code.
 
 **[Try it](https://safasalam.github.io/cat-3d/)**
@@ -55,3 +58,15 @@ npm test
 ```
 
 The original cat photo is Chelsea, by Stefan van der Walt, released under CC0.
+
+## The series
+
+Learning computer graphics from scratch, by philsafa.
+
+| Day | Project |
+| --- | --- |
+| 1 | [Tiny graphics engine](https://github.com/SafaSalam/tiny-graphics-engine): a photo rebuilt from straight lines |
+| 2 | [A cat behind a black hole](https://github.com/SafaSalam/black-hole): light bent live in the browser |
+| 3 | [This cat is one flat photo](https://github.com/SafaSalam/cat-3d): a 3D engine in plain JavaScript |
+| 3 | [Eau de chat](https://github.com/SafaSalam/eau-de-chat): why glass looks like glass |
+| 4 | [Tree from code](https://github.com/SafaSalam/tree-from-code): a tree grown to match a photo |
